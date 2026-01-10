@@ -17,7 +17,7 @@ public class Main {
         System.out.println();
         
         System.out.println("Starting application...");
-        System.out.println("Note: A default admin account is created:");
+        System.out.println("Default admin account is created:");
         System.out.println("  Username: admin");
         System.out.println("  Password: admin123");
         System.out.println();

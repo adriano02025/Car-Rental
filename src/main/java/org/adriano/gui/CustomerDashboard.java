@@ -128,7 +128,7 @@ public class CustomerDashboard extends JFrame {
 
     private void loadAvailableCars() {
         tableModel.setRowCount(0);
-        List<Car> cars = carService.searchCars(null, null, null, true);
+        List<Car> cars = carService.searchCars(null, null, null, null, true);
         for (Car car : cars) {
             Object[] row = {
                 car.getId(),
@@ -152,7 +152,7 @@ public class CustomerDashboard extends JFrame {
         }
 
         tableModel.setRowCount(0);
-        List<Car> cars = carService.searchCars(searchTerm, searchTerm, null, true);
+        List<Car> cars = carService.searchCars(null, null, searchTerm, null, true);
         for (Car car : cars) {
             Object[] row = {
                 car.getId(),

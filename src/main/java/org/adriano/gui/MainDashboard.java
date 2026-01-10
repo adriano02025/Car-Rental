@@ -7,7 +7,7 @@ import javax.swing.*;
 import java.awt.*;
 
 public class MainDashboard extends JFrame {
-    private BackupService backupService;
+    private final BackupService backupService;
 
     public MainDashboard() {
         this.backupService = new BackupService();

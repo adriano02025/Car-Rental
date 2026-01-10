@@ -62,7 +62,7 @@ public class CarService {
         return cars;
     }
     
-    public List<Car> searchCars(String category, String manufacturer, Double maxDailyRate, Boolean availableOnly) {
+    public List<Car> searchCars(String category, String manufacturer, String model, Double maxDailyRate, Boolean availableOnly) {
         List<Car> cars = new ArrayList<>();
         StringBuilder query = new StringBuilder("SELECT * FROM cars WHERE 1=1");
         
@@ -71,6 +71,9 @@ public class CarService {
         }
         if (manufacturer != null && !manufacturer.isEmpty()) {
             query.append(" AND manufacturer ILIKE ?");
+        }
+        if (model != null && !model.isEmpty()) {
+            query.append(" AND model ILIKE ?");
         }
         if (maxDailyRate != null) {
             query.append(" AND daily_rate <= ?");
@@ -88,6 +91,9 @@ public class CarService {
             }
             if (manufacturer != null && !manufacturer.isEmpty()) {
                 pstmt.setString(paramIndex++, "%" + manufacturer + "%");
+            }
+            if (model != null && !model.isEmpty()) {
+                pstmt.setString(paramIndex++, "%" + model + "%");
             }
             if (maxDailyRate != null) {
                 pstmt.setDouble(paramIndex++, maxDailyRate);
@@ -184,6 +190,23 @@ public class CarService {
             
         } catch (SQLException e) {
             System.err.println("Error updating car: " + e.getMessage());
+            return false;
+        }
+    }
+    
+    public boolean deleteCar(int carId) {
+        String query = "DELETE FROM cars WHERE id = ?";
+        
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(query)) {
+            
+            pstmt.setInt(1, carId);
+            
+            int rowsAffected = pstmt.executeUpdate();
+            return rowsAffected > 0;
+            
+        } catch (SQLException e) {
+            System.err.println("Error deleting car: " + e.getMessage());
             return false;
         }
     }

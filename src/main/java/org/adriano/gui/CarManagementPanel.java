@@ -47,6 +47,7 @@ public class CarManagementPanel extends JFrame {
 
         JPanel formPanel = new JPanel(new GridLayout(8, 2, 5, 5));
         formPanel.setBorder(BorderFactory.createTitledBorder("Add New Car"));
+        formPanel.setPreferredSize(new Dimension(230, 0));
 
         formPanel.add(new JLabel("Model:"));
         modelField = new JTextField();
@@ -77,13 +78,21 @@ public class CarManagementPanel extends JFrame {
         availableCheckBox.setSelected(true);
         formPanel.add(availableCheckBox);
 
+        // Button panel for horizontal layout
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 5));
+        
         JButton addButton = new JButton("Add Car");
         addButton.addActionListener(e -> addCar());
-        formPanel.add(addButton);
+        buttonPanel.add(addButton);
 
-        JButton refreshButton = new JButton("Refresh");
-        refreshButton.addActionListener(e -> loadCars());
-        formPanel.add(refreshButton);
+        JButton deleteButton = new JButton("Delete Selected Car");
+        deleteButton.setBackground(new Color(244, 67, 54));
+        deleteButton.setForeground(Color.BLACK);
+        deleteButton.addActionListener(e -> deleteCar());
+        buttonPanel.add(deleteButton);
+
+        formPanel.add(buttonPanel);
+        formPanel.add(new JLabel("")); // Empty label to balance the grid
 
         mainPanel.add(formPanel, BorderLayout.EAST);
 
@@ -147,6 +156,46 @@ public class CarManagementPanel extends JFrame {
                     "Please enter valid numeric values.",
                     "Input Error",
                     JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void deleteCar() {
+        int selectedRow = carTable.getSelectedRow();
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this,
+                    "Please select a car to delete.",
+                    "Selection Error",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        int carId = (int) tableModel.getValueAt(selectedRow, 0);
+        String model = (String) tableModel.getValueAt(selectedRow, 1);
+        String manufacturer = (String) tableModel.getValueAt(selectedRow, 2);
+
+        int confirm = JOptionPane.showConfirmDialog(this,
+                "Are you sure you want to delete this car?\n\n" +
+                "ID: " + carId + "\n" +
+                "Model: " + model + "\n" +
+                "Manufacturer: " + manufacturer,
+                "Confirm Deletion",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE);
+
+        if (confirm == JOptionPane.YES_OPTION) {
+            if (carService.deleteCar(carId)) {
+                JOptionPane.showMessageDialog(this,
+                        "Car deleted successfully!",
+                        "Success",
+                        JOptionPane.INFORMATION_MESSAGE);
+                loadCars();
+                clearFields();
+            } else {
+                JOptionPane.showMessageDialog(this,
+                        "Failed to delete car. The car may have existing bookings.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE);
+            }
         }
     }
 
