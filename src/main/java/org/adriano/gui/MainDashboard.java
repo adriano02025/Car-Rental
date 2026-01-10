@@ -1,16 +1,13 @@
 package org.adriano.gui;
 
 import org.adriano.auth.SessionManager;
-import org.adriano.utils.BackupService;
 
 import javax.swing.*;
 import java.awt.*;
 
 public class MainDashboard extends JFrame {
-    private final BackupService backupService;
 
     public MainDashboard() {
-        this.backupService = new BackupService();
         initializeUI();
     }
 
@@ -38,7 +35,7 @@ public class MainDashboard extends JFrame {
 
         mainPanel.add(headerPanel, BorderLayout.NORTH);
 
-        JPanel centerPanel = new JPanel(new GridLayout(3, 2, 20, 20));
+        JPanel centerPanel = new JPanel(new GridLayout(2, 2, 20, 20));
         centerPanel.setBorder(BorderFactory.createEmptyBorder(30, 30, 30, 30));
 
         JButton carManagementButton = createDashboardButton("Car Management", "Manage cars in the system");
@@ -53,9 +50,6 @@ public class MainDashboard extends JFrame {
         JButton invoiceManagementButton = createDashboardButton("Invoice Management", "View and manage invoices");
         invoiceManagementButton.addActionListener(e -> openInvoiceManagement());
 
-        JButton backupButton = createDashboardButton("Backup Data", "Backup system data to files");
-        backupButton.addActionListener(e -> performBackup());
-
         JButton logoutButton = createDashboardButton("Logout", "Exit the system");
         logoutButton.addActionListener(e -> logout());
 
@@ -63,7 +57,6 @@ public class MainDashboard extends JFrame {
         centerPanel.add(customerManagementButton);
         centerPanel.add(bookingManagementButton);
         centerPanel.add(invoiceManagementButton);
-        centerPanel.add(backupButton);
         centerPanel.add(logoutButton);
 
         mainPanel.add(centerPanel, BorderLayout.CENTER);
@@ -97,21 +90,6 @@ public class MainDashboard extends JFrame {
     private void openInvoiceManagement() {
         InvoiceManagementPanel invoicePanel = new InvoiceManagementPanel();
         invoicePanel.setVisible(true);
-    }
-
-    private void performBackup() {
-        int result = JOptionPane.showConfirmDialog(this,
-                "Do you want to backup all data to files?",
-                "Backup Confirmation",
-                JOptionPane.YES_NO_OPTION);
-
-        if (result == JOptionPane.YES_OPTION) {
-            backupService.backupAllData();
-            JOptionPane.showMessageDialog(this,
-                    "Backup completed successfully!",
-                    "Backup Success",
-                    JOptionPane.INFORMATION_MESSAGE);
-        }
     }
 
     private void logout() {
