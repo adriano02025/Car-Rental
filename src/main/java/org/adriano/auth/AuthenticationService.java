@@ -8,20 +8,24 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-public class AuthenticationService {
+public class AuthenticationService
+{
     
-    public Clerk login(String username, String password) {
+    public Clerk login(String username, String password)
+    {
         String query = "SELECT * FROM clerks WHERE username = ? AND password = ?";
         
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(query)) {
+             PreparedStatement pstmt = conn.prepareStatement(query))
+        {
             
             pstmt.setString(1, username);
             pstmt.setString(2, password);
             
             ResultSet rs = pstmt.executeQuery();
             
-            if (rs.next()) {
+            if (rs.next())
+            {
                 return new Clerk(
                     rs.getInt("id"),
                     rs.getString("name"),
@@ -34,19 +38,22 @@ public class AuthenticationService {
                 );
             }
             
-        } catch (SQLException e) {
+        } catch (SQLException e)
+        {
             System.err.println("Login error: " + e.getMessage());
         }
         
         return null;
     }
     
-    public boolean registerClerk(Clerk clerk) {
+    public boolean registerClerk(Clerk clerk)
+    {
         String query = "INSERT INTO clerks (name, surname, gender, email, phone, username, password) " +
                       "VALUES (?, ?, ?, ?, ?, ?, ?)";
         
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(query)) {
+             PreparedStatement pstmt = conn.prepareStatement(query))
+        {
             
             pstmt.setString(1, clerk.getName());
             pstmt.setString(2, clerk.getSurname());
@@ -59,7 +66,8 @@ public class AuthenticationService {
             int rowsAffected = pstmt.executeUpdate();
             return rowsAffected > 0;
             
-        } catch (SQLException e) {
+        } catch (SQLException e)
+        {
             System.err.println("Registration error: " + e.getMessage());
             return false;
         }

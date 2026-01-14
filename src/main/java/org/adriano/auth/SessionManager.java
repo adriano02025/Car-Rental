@@ -2,22 +2,27 @@ package org.adriano.auth;
 
 import org.adriano.models.Clerk;
 
-public class SessionManager {
+public class SessionManager
+{
     private static Clerk currentClerk;
     
-    public static void setCurrentClerk(Clerk clerk) {
+    public static void setCurrentClerk(Clerk clerk)
+    {
         currentClerk = clerk;
     }
     
-    public static Clerk getCurrentClerk() {
+    public static Clerk getCurrentClerk()
+    {
         return currentClerk;
     }
     
-    public static boolean isLoggedIn() {
+    public static boolean isLoggedIn()
+    {
         return currentClerk != null;
     }
     
-    public static void logout() {
+    public static void logout()
+    {
         currentClerk = null;
     }
 }
