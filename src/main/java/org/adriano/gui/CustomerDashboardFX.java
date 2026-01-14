@@ -120,6 +120,8 @@ public class CustomerDashboardFX extends Application {
         // Search Panel
         HBox searchPane = new HBox(10);
         searchPane.setAlignment(Pos.CENTER_LEFT);
+        searchField = new TextField();
+        searchField.setPromptText("Enter car model...");
         searchPane.getChildren().addAll(new Label("Search:"), searchField);
         
         Button searchButton = new Button("Search");

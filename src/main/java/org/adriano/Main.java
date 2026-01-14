@@ -15,8 +15,7 @@ public class Main extends Application {
         System.out.println("Initializing database...");
         DatabaseSetup.createTables();
         System.out.println();
-        
-        System.out.println("Starting application...");
+
         System.out.println("Note: A default admin account is created:");
         System.out.println("  Username: admin");
         System.out.println("  Password: admin123");

@@ -17,8 +17,8 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
 public class BookingManagementPanelFX extends Stage {
-    private BookingService bookingService;
-    private InvoiceService invoiceService;
+    private final BookingService bookingService;
+    private final InvoiceService invoiceService;
     private TableView<Booking> bookingTable;
 
     public BookingManagementPanelFX() {

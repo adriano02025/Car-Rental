@@ -54,7 +54,7 @@ public class RegisterFrameFX extends Stage {
         
         formPane.add(new Label("Gender:"), 0, 2);
         genderComboBox = new ComboBox<>();
-        genderComboBox.getItems().addAll("Male", "Female", "Other");
+        genderComboBox.getItems().addAll("Male", "Female");
         genderComboBox.setValue("Male");
         formPane.add(genderComboBox, 1, 2);
         
