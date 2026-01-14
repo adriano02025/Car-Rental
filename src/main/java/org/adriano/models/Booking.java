@@ -1,10 +1,6 @@
 package org.adriano.models;
 
-import java.io.Serializable;
-import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
-
-public class Booking implements Serializable {
+public class Booking {
     private int id;
     private int customerId;
     private int carId;

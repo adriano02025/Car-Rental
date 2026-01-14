@@ -1,183 +1,261 @@
 # Car Rental Management System
 
-A comprehensive Java-based car rental management system with GUI interface, database integration, and file handling capabilities.
+A comprehensive Java-based car rental management system with modern JavaFX GUI interface, PostgreSQL database integration, and complete business logic implementation.
 
-## Features
+## 🚗 Overview
 
-### Object-Oriented Programming (OOP) Mechanisms
-- **Inheritance**: `Person` (abstract class) → `Clerk`, `Customer`; `Vehicle` (abstract class) → `Car`
-- **Polymorphism**: Abstract methods `getRole()` and `getVehicleType()` implemented by subclasses
-- **Abstract Classes**: `Person` and `Vehicle` serve as base classes
-- **Interfaces**: `Serializable` interface for file handling
-- **Encapsulation**: Private fields with public getters/setters
+This is a full-featured car rental management application designed for clerks to manage vehicles, customers, bookings, and invoices. The system demonstrates advanced OOP concepts, modern GUI design, and robust database operations.
 
-### Core Functionality
-- **Clerk Authentication**: Secure login system for clerks
-- **Car Management**: Add, view, search, and update car inventory
+## ✨ Features
+
+### Modern JavaFX GUI
+- **Modern Dashboard**: Card-based design with gradient headers and hover effects
+- **Responsive Layout**: Clean, professional interface with intuitive navigation
+- **Interactive Elements**: Smooth animations and visual feedback
+- **Customer Portal**: Dedicated interface for customers to browse and book cars
+
+### Core Business Functionality
+- **Clerk Authentication**: Secure login system with session management
+- **Car Management**: Add, view, search, and update vehicle inventory
 - **Customer Management**: Register and manage customer information
-- **Booking System**: Create, modify, and cancel bookings with date validation
-- **Invoice Generation**: Automatic calculation with 20% VAT
-- **File Handling**: JSON-based backup and restore functionality
-- **Database Persistence**: PostgreSQL integration for data storage
+- **Booking System**: Create, modify, and cancel bookings with real-time cost calculation
+- **Invoice Generation**: Automatic invoice creation with 20% VAT calculation
+- **Customer Self-Service**: Customers can browse available cars and make bookings independently
 
-## Project Structure
+### Advanced Features
+- **Real-time Search**: Dynamic car search by manufacturer, model, or category
+- **Date Validation**: Intelligent booking date management
+- **Cost Calculator**: Automatic rental cost calculation based on duration
+- **Availability Management**: Real-time car availability tracking
+- **Database Persistence**: PostgreSQL integration for reliable data storage
 
+## 🏗️ Project Architecture
+
+### Object-Oriented Programming (OOP) Implementation
+- **Inheritance**: 
+  - `Person` (abstract class) → `Clerk`, `Customer`
+  - `Vehicle` (abstract class) → `Car`
+- **Polymorphism**: Abstract methods implemented by subclasses
+- **Abstract Classes**: `Person` and `Vehicle` serve as base classes
+- **Encapsulation**: Private fields with controlled access via getters/setters
+
+### Project Structure
 ```
 CarRental/
 ├── src/main/java/org/adriano/
-│   ├── models/              # Data models
-│   │   ├── Person.java      # Abstract base class
-│   │   ├── Clerk.java       # Clerk model (extends Person)
-│   │   ├── Customer.java    # Customer model (extends Person)
-│   │   ├── Vehicle.java     # Abstract base class
-│   │   ├── Car.java         # Car model (extends Vehicle)
-│   │   ├── Booking.java     # Booking model
-│   │   └── Invoice.java     # Invoice model
-│   ├── auth/                # Authentication system
+│   ├── models/                    # Data models and entities
+│   │   ├── Person.java           # Abstract base class for people
+│   │   ├── Clerk.java            # Clerk model (extends Person)
+│   │   ├── Customer.java         # Customer model (extends Person)
+│   │   ├── Vehicle.java          # Abstract base class for vehicles
+│   │   ├── Car.java              # Car model (extends Vehicle)
+│   │   ├── Booking.java          # Booking entity
+│   │   └── Invoice.java          # Invoice entity
+│   ├── auth/                     # Authentication and session management
 │   │   ├── AuthenticationService.java
 │   │   └── SessionManager.java
-│   ├── database/            # Database management
+│   ├── database/                 # Database layer
 │   │   ├── DatabaseConnection.java
 │   │   └── DatabaseSetup.java
-│   ├── services/            # Business logic
-│   │   ├── CarService.java
-│   │   ├── CustomerService.java
-│   │   ├── BookingService.java
-│   │   └── InvoiceService.java
-│   ├── utils/               # Utility classes
-│   │   ├── FileHandler.java
-│   │   ├── BackupService.java
-│   │   ├── LocalDateAdapter.java
-│   │   └── LocalDateTimeAdapter.java
-│   ├── gui/                 # Graphical User Interface
-│   │   ├── LoginFrame.java
-│   │   ├── MainDashboard.java
-│   │   ├── CarManagementPanel.java
-│   │   ├── CustomerManagementPanel.java
-│   │   ├── BookingManagementPanel.java
-│   │   └── InvoiceManagementPanel.java
-│   └── Main.java            # Application entry point
-└── data/                    # Backup files (created at runtime)
+│   ├── services/                 # Business logic layer
+│   │   ├── CarService.java       # Car management operations
+│   │   ├── CustomerService.java   # Customer management operations
+│   │   ├── BookingService.java    # Booking operations and calculations
+│   │   └── InvoiceService.java    # Invoice generation
+│   ├── gui/                      # JavaFX GUI components
+│   │   ├── LoginFrameFX.java     # Login interface
+│   │   ├── RegisterFrameFX.java   # Customer registration
+│   │   ├── MainDashboardFX.java   # Clerk dashboard (modern design)
+│   │   ├── CustomerDashboardFX.java # Customer portal
+│   │   ├── CarManagementPanelFX.java
+│   │   ├── CustomerManagementPanelFX.java
+│   │   ├── BookingManagementPanelFX.java
+│   │   └── InvoiceManagementPanelFX.java
+│   └── Main.java                 # Application entry point
+├── database_setup.sql            # Database schema and initial data
+├── pom.xml                      # Maven configuration
+├── run.sh                       # JavaFX run script
+└── README.md                    # This file
 ```
 
-## Database Configuration
+## 🗄️ Database Configuration
 
-The system uses PostgreSQL with the following configuration:
+### PostgreSQL Setup
+- **Database**: PostgreSQL
 - **URL**: `jdbc:postgresql://localhost:5432/postgres`
-- **Username**: `postgres`
-- **Password**: `adri1234`
+- **Default Credentials**: 
+  - Username: `postgres`
+  - Password: `adri1234`
 
-### Database Tables
-- `clerks`: Store clerk information and credentials
-- `customers`: Store customer details
-- `cars`: Store car inventory with specifications
-- `bookings`: Store rental bookings
-- `invoices`: Store generated invoices
+### Database Schema
+- **clerks**: Clerk accounts and authentication data
+- **customers**: Customer information and contact details
+- **cars**: Vehicle inventory with specifications
+- **bookings**: Rental bookings with dates and costs
+- **invoices**: Generated invoices with VAT calculations
 
-## Setup Instructions
+## 🚀 Setup & Installation
 
 ### Prerequisites
-- Java 17 or higher
-- PostgreSQL database server
-- Maven
+- **Java 17** or higher
+- **PostgreSQL** database server
+- **Maven** for dependency management
 
 ### Installation Steps
 
-1. **Clone or download the project**
-
-2. **Start PostgreSQL server**
+1. **Clone the repository**
    ```bash
-   # Make sure PostgreSQL is running on localhost:5432
+   git clone <repository-url>
+   cd CarRental
    ```
+
+2. **Set up PostgreSQL database**
+   - Ensure PostgreSQL is running on localhost:5432
+   - Execute `database_setup.sql` to create tables and initial data
+   - Update database credentials in `DatabaseConnection.java` if needed
 
 3. **Build the project**
    ```bash
-   mvn clean install
+   mvn clean compile
    ```
 
 4. **Run the application**
+   
+   **Option A: Using Maven (Recommended)**
    ```bash
-   mvn exec:java -Dexec.mainClass="org.adriano.Main"
+   mvn javafx:run
    ```
-   Or run the `Main.java` class from your IDE.
+   **Option C: Using the provided script**
+   ```bash
+   chmod +x run.sh
+   ./run.sh
+   ```
 
-## Usage
+## 📖 User Guide
 
-### Default Login Credentials
+### Default Clerk Account
 - **Username**: `admin`
 - **Password**: `admin123`
 
-### Main Features
+### Clerk Dashboard Features
 
-#### 1. Car Management
-- Add new cars with details (model, manufacturer, category, mileage, daily rate, engine size)
-- View all cars in inventory
+#### 🚙 Car Management
+- Add new vehicles with detailed specifications
+- View and search car inventory
+- Update vehicle information
 - Track availability status
 
-#### 2. Customer Management
-- Register new customers with personal details
-- View customer list
+#### 👥 Customer Management
+- Register new customers
+- View customer database
 - Search customers by name, email, or phone
+- Update customer information
 
-#### 3. Booking Management
-- Create new bookings by selecting customer and available car
-- Set rental period with start and end dates
-- Automatic cost calculation based on daily rate and rental duration
-- Generate invoices for bookings
+#### 📅 Booking Management
+- Create new bookings
+- Manage rental periods
+- Calculate costs automatically
+- Generate invoices
 
-#### 4. Invoice Management
+#### 🧾 Invoice Management
 - View all generated invoices
-- Automatic VAT calculation (20%)
-- Display subtotal, VAT, and total amounts
+- Track payment status
+- Display detailed cost breakdowns
 
-#### 5. Data Backup
-- Export all data to JSON files in the `data/` directory
-- Backup includes cars, customers, bookings, and invoices
+### Customer Portal Features
 
-## Technical Details
+#### Car Browsing
+- View available cars with specifications
+- Search vehicles by manufacturer or model
+- Filter by availability
 
-### OOP Concepts Demonstrated
-- **Inheritance**: Multi-level class hierarchy
-- **Polymorphism**: Method overriding in subclasses
-- **Abstraction**: Abstract classes and methods
-- **Encapsulation**: Private fields with controlled access
-- **Interfaces**: Serializable for file operations
+#### Booking Process
+- Select rental dates
+- Calculate estimated costs
+- Complete booking with confirmation
+- Receive invoice details
 
-### File Handling
-- Uses Gson library for JSON serialization/deserialization
-- Custom type adapters for LocalDate and LocalDateTime
-- Automatic directory creation for backup files
-- Persistent storage beyond program execution
+## 🛠️ Technical Implementation
 
-### GUI Components
-- Swing-based graphical interface
-- Multiple panels for different functionalities
-- Table views for data display
-- Form inputs with validation
-- Modal dialogs for confirmations and messages
+### JavaFX Modern UI Design
+- **Card-based Layout**: Modern card components with shadows and hover effects
+- **Gradient Headers**: Beautiful color gradients for visual appeal
+- **Responsive Design**: Adaptive layout for different screen sizes
+- **Interactive Elements**: Smooth transitions and micro-interactions
 
-## Dependencies
+### Business Logic Layer
+- **Service Pattern**: Separation of concerns with dedicated service classes
+- **Transaction Management**: Database operations with proper error handling
+- **Validation Logic**: Input validation and business rule enforcement
+- **Cost Calculations**: Dynamic pricing based on rental duration
 
+### Database Layer
+- **Connection Pooling**: Efficient database connection management
+- **Prepared Statements**: SQL injection prevention
+- **Schema Management**: Automated table creation and updates
+
+## 📦 Dependencies
+
+### Core Dependencies
 ```xml
-<dependency>
-    <groupId>org.postgresql</groupId>
-    <artifactId>postgresql</artifactId>
-    <version>42.6.0</version>
-</dependency>
-<dependency>
-    <groupId>com.google.code.gson</groupId>
-    <artifactId>gson</artifactId>
-    <version>2.10.1</version>
-</dependency>
+<dependencies>
+    <!-- JavaFX UI Framework -->
+    <dependency>
+        <groupId>org.openjfx</groupId>
+        <artifactId>javafx-controls</artifactId>
+        <version>21.0.1</version>
+    </dependency>
+    <dependency>
+        <groupId>org.openjfx</groupId>
+        <artifactId>javafx-fxml</artifactId>
+        <version>21.0.1</version>
+    </dependency>
+    
+    <!-- Database Driver -->
+    <dependency>
+        <groupId>org.postgresql</groupId>
+        <artifactId>postgresql</artifactId>
+        <version>42.7.7</version>
+    </dependency>
+</dependencies>
 ```
 
-## Future Enhancements
-- Password encryption for clerk accounts
-- Advanced search filters for cars
-- Booking history and reports
-- Email notifications for bookings
-- Payment processing integration
-- Multi-language support
+### Build Configuration
+- **Java Version**: 17
+- **JavaFX Version**: 21.0.1
+- **Build Tool**: Maven 3.x
+- **JavaFX Plugin**: javafx-maven-plugin for proper runtime configuration
 
-## License
-This project is created for educational purposes as a university Java project.
+## 🎯 Key Features Demonstrated
+
+### Software Engineering Concepts
+- **Layered Architecture**: Clear separation of GUI, business logic, and data layers
+- **Design Patterns**: Service pattern, DAO pattern (implicit)
+- **Error Handling**: Comprehensive exception management
+- **Input Validation**: Client-side and server-side validation
+- **Session Management**: Secure user session handling
+
+### Modern Development Practices
+- **Dependency Management**: Maven for project dependencies
+- **Code Organization**: Package structure following Java conventions
+- **Documentation**: Comprehensive code comments and README
+- **Version Control**: Git-ready project structure
+
+## 🔧 Troubleshooting
+
+### Common Issues
+
+#### JavaFX Runtime Components Missing
+**Problem**: "JavaFX runtime components are missing" error
+**Solution**: 
+- Use the provided `run.sh` script
+- Configure IntelliJ with proper VM options (see setup instructions)
+- Run with `mvn javafx:run`
+
+
+#### Compilation Errors
+**Problem**: Maven compilation fails
+**Solution**:
+- Ensure Java 17+ is installed and configured
+- Run `mvn clean compile` to rebuild
+- Check for missing dependencies

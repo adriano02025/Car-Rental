@@ -1,9 +1,8 @@
 package org.adriano.models;
 
-import java.io.Serializable;
 import java.time.LocalDateTime;
 
-public class Invoice implements Serializable {
+public class Invoice {
     private int id;
     private int bookingId;
     private double subtotal;

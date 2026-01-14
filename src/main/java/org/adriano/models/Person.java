@@ -1,8 +1,6 @@
 package org.adriano.models;
 
-import java.io.Serializable;
-
-public abstract class Person implements Serializable {
+public abstract class Person {
     private int id;
     private String name;
     private String surname;

@@ -1,8 +1,6 @@
 package org.adriano.models;
 
-import java.io.Serializable;
-
-public abstract class Vehicle implements Serializable {
+public abstract class Vehicle {
     private int id;
     private String model;
     private String manufacturer;
