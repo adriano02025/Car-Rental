@@ -238,7 +238,6 @@ CarRental/
 ### Modern Development Practices
 - **Dependency Management**: Maven for project dependencies
 - **Code Organization**: Package structure following Java conventions
-- **Documentation**: Comprehensive code comments and README
 - **Version Control**: Git-ready project structure
 
 ## 🔧 Troubleshooting

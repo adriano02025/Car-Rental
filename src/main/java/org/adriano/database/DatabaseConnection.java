@@ -24,7 +24,7 @@ public class DatabaseConnection
             }
             catch (ClassNotFoundException e)
             {
-                throw new SQLException("PostgreSQL JDBC Driver not found.", e);
+                throw new SQLException("PostgreSQL not found.", e);
             }
         }
         return connection;

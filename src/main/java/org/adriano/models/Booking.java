@@ -1,5 +1,8 @@
 package org.adriano.models;
 
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+
 public class Booking {
     private int id;
     private int customerId;
@@ -13,7 +16,7 @@ public class Booking {
     public Booking() {
     }
 
-    public Booking(int id, int customerId, int carId, LocalDate startDate, LocalDate endDate, 
+    public Booking(int id, int customerId, int carId, LocalDate startDate, LocalDate endDate,
                    double totalCost, String status, int clerkId) {
         this.id = id;
         this.customerId = customerId;

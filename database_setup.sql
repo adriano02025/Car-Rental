@@ -1,12 +1,4 @@
--- Car Rental Management System Database Setup
 -- PostgreSQL Database Schema
-
--- Drop existing tables if they exist (optional - uncomment if needed)
--- DROP TABLE IF EXISTS invoices CASCADE;
--- DROP TABLE IF EXISTS bookings CASCADE;
--- DROP TABLE IF EXISTS cars CASCADE;
--- DROP TABLE IF EXISTS customers CASCADE;
--- DROP TABLE IF EXISTS clerks CASCADE;
 
 -- Create clerks table
 CREATE TABLE IF NOT EXISTS clerks (
@@ -69,26 +61,6 @@ CREATE TABLE IF NOT EXISTS invoices (
 INSERT INTO clerks (name, surname, gender, email, phone, username, password)
 VALUES ('Admin', 'User', 'Other', 'admin@carrental.com', '1234567890', 'admin', 'admin123')
 ON CONFLICT (username) DO NOTHING;
-
--- Insert sample data (optional)
-
--- Sample cars
-INSERT INTO cars (model, manufacturer, category, mileage, daily_rate, engine_size, available)
-VALUES 
-    ('Civic', 'Honda', 'Sedan', 25000, 45.00, 2.0, true),
-    ('Corolla', 'Toyota', 'Sedan', 30000, 42.00, 1.8, true),
-    ('Model 3', 'Tesla', 'Electric', 15000, 85.00, 0.0, true),
-    ('X5', 'BMW', 'SUV', 20000, 95.00, 3.0, true),
-    ('Golf', 'Volkswagen', 'Hatchback', 35000, 38.00, 1.6, true)
-ON CONFLICT DO NOTHING;
-
--- Sample customers
-INSERT INTO customers (name, surname, gender, email, phone, address)
-VALUES 
-    ('John', 'Doe', 'Male', 'john.doe@email.com', '555-0101', '123 Main St, City'),
-    ('Jane', 'Smith', 'Female', 'jane.smith@email.com', '555-0102', '456 Oak Ave, Town'),
-    ('Michael', 'Johnson', 'Male', 'michael.j@email.com', '555-0103', '789 Pine Rd, Village')
-ON CONFLICT DO NOTHING;
 
 -- Display success message
 SELECT 'Database setup completed successfully!' AS message;

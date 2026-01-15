@@ -1,6 +1,5 @@
 package org.adriano.gui;
 
-import org.adriano.auth.SessionManager;
 import javafx.application.Application;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
@@ -10,14 +9,13 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
-import javafx.scene.effect.DropShadow;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
-import javafx.scene.paint.LinearGradient;
-import javafx.scene.paint.Stop;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
+import javafx.scene.effect.DropShadow;
 import javafx.stage.Stage;
+import org.adriano.auth.SessionManager;
 
 public class MainDashboardFX extends Application {
     
@@ -32,14 +30,10 @@ public class MainDashboardFX extends Application {
         BorderPane mainPane = new BorderPane();
         mainPane.setPadding(new Insets(10));
         
-        // Header Panel with gradient
+        // Header Panel
         VBox headerPane = new VBox(10);
-        LinearGradient headerGradient = new LinearGradient(0, 0, 1, 0, true, null,
-            new Stop(0, Color.web("#2C3E50")),
-            new Stop(1, Color.web("#3498DB")));
-        headerPane.setStyle("-fx-background-color: linear-gradient(to right, #2C3E50, #3498DB);");
+        headerPane.setStyle("-fx-background-color: #2C3E50;");
         headerPane.setPadding(new Insets(15));
-        headerPane.setEffect(new DropShadow(10, Color.rgb(0, 0, 0, 0.3)));
         
         HBox headerContent = new HBox(20);
         headerContent.setAlignment(Pos.CENTER_LEFT);
@@ -66,10 +60,10 @@ public class MainDashboardFX extends Application {
         centerPane.setStyle("-fx-background-color: #F8F9FA;");
         
         // Create modern card buttons
-        Button carManagementButton = createModernCardButton("","Car Management", "Manage vehicles in fleet");
+        Button carManagementButton = createModernCardButton("🏎️","Car Management", "Manage vehicles in fleet");
         carManagementButton.setOnAction(e -> openCarManagement());
         
-        Button customerManagementButton = createModernCardButton("👥", "Customer Management", "Manage customer records");
+        Button customerManagementButton = createModernCardButton("👥", "Customer Management", "Manage customers");
         customerManagementButton.setOnAction(e -> openCustomerManagement());
         
         Button bookingManagementButton = createModernCardButton("📅", "Booking Management", "Create and manage bookings");
@@ -78,7 +72,7 @@ public class MainDashboardFX extends Application {
         Button invoiceManagementButton = createModernCardButton("🧾", "Invoice Management", "View and manage invoices");
         invoiceManagementButton.setOnAction(e -> openInvoiceManagement());
 
-        Button logoutButton = createModernCardButton("🚪", "Logout", "Exit the system");
+        Button logoutButton = createModernCardButton("🚪", "Logout", "");
         logoutButton.setOnAction(e -> logout());
         
         // Add buttons to grid (2x2 layout with logout centered)
@@ -183,7 +177,6 @@ public class MainDashboardFX extends Application {
     private void logout() {
         Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
         confirm.setTitle("Confirm Logout");
-        confirm.setHeaderText(null);
         confirm.setContentText("Are you sure you want to logout?");
         
         if (confirm.showAndWait().get() == ButtonType.OK) {
