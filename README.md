@@ -1,10 +1,12 @@
 # Car Rental Management System
 
-A comprehensive Java-based car rental management system with modern JavaFX GUI interface, PostgreSQL database integration, and complete business logic implementation.
+A comprehensive Java-based car rental management system with modern JavaFX GUI interface, 
+PostgreSQL database integration, and complete business logic implementation.
 
 ## 🚗 Overview
 
-This is a full-featured car rental management application designed for clerks to manage vehicles, customers, bookings, and invoices. The system demonstrates advanced OOP concepts, modern GUI design, and robust database operations.
+This is a full-featured car rental management application designed for clerks to manage vehicles, customers, bookings, and invoices. 
+The system demonstrates advanced OOP concepts, modern GUI design, and robust database operations.
 
 ## ✨ Features
 

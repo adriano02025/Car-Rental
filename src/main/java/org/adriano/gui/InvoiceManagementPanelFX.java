@@ -69,14 +69,10 @@ public class InvoiceManagementPanelFX extends Stage {
             return row;
         });
         
-        // Refresh Button
-        Button refreshButton = new Button("Refresh");
-        refreshButton.setOnAction(e -> loadInvoices());
-        
         // Layout
         VBox topPane = new VBox(10);
         topPane.setAlignment(Pos.CENTER);
-        topPane.getChildren().addAll(titleLabel, refreshButton);
+        topPane.getChildren().add(titleLabel);
         
         mainPane.setTop(topPane);
         mainPane.setCenter(invoiceTable);

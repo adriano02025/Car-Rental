@@ -126,30 +126,6 @@ public class MainDashboardFX extends Application {
         );
         button.setEffect(new DropShadow(8, Color.rgb(0, 0, 0, 0.1)));
         
-        // Hover effects
-        button.setOnMouseEntered(e -> {
-            button.setStyle(
-                "-fx-background-color: #F0F8FF; " +
-                "-fx-border-color: #3498DB; " +
-                "-fx-border-width: 2; " +
-                "-fx-border-radius: 12; " +
-                "-fx-background-radius: 12; " +
-                "-fx-cursor: hand;"
-            );
-            button.setEffect(new DropShadow(12, Color.rgb(52, 152, 219, 0.3)));
-        });
-        
-        button.setOnMouseExited(e -> {
-            button.setStyle(
-                "-fx-background-color: white; " +
-                "-fx-border-color: #E8E8E8; " +
-                "-fx-border-width: 1; " +
-                "-fx-border-radius: 12; " +
-                "-fx-background-radius: 12; " +
-                "-fx-cursor: hand;"
-            );
-            button.setEffect(new DropShadow(8, Color.rgb(0, 0, 0, 0.1)));
-        });
         
         return button;
     }
