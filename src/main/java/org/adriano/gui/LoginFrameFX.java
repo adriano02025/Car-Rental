@@ -15,7 +15,6 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
-import static org.adriano.auth.SessionManager.logout;
 
 public class LoginFrameFX extends Stage {
     private TextField usernameField;
@@ -23,7 +22,6 @@ public class LoginFrameFX extends Stage {
     private ComboBox<String> roleComboBox;
     private Button loginButton;
     private Button registerButton;
-    private Button logoutButton;
     private AuthenticationService authService;
     private CustomerService customerService;
 
@@ -85,12 +83,7 @@ public class LoginFrameFX extends Stage {
         registerButton.setStyle("-fx-background-color: #2196F3; -fx-text-fill: white;");
         registerButton.setOnAction(e -> goToRegister());
         
-        logoutButton = new Button("Logout");
-        logoutButton.setPrefSize(100, 30);
-        logoutButton.setStyle("-fx-background-color: #F44336; -fx-text-fill: white;");
-        logoutButton.setOnAction(e -> logout());
-        
-        buttonPane.getChildren().addAll(loginButton, registerButton, logoutButton);
+        buttonPane.getChildren().addAll(loginButton, registerButton);
         formPane.add(buttonPane, 0, 3, 2, 1);
         
         // Layout

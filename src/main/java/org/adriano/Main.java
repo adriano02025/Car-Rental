@@ -1,22 +1,15 @@
 package org.adriano;
 
 import org.adriano.database.DatabaseSetup;
-import org.adriano.gui.RegisterFrameFX;
+import org.adriano.gui.LoginFrameFX;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
 public class Main extends Application {
     public static void main(String[] args) {
-        System.out.println("===========================================");
-        System.out.println("  CAR RENTAL MANAGEMENT SYSTEM");
-        System.out.println("===========================================");
-        System.out.println();
-        
-        System.out.println("Initializing database...");
         DatabaseSetup.createTables();
         System.out.println();
 
-        System.out.println("Note: A default admin account is created:");
         System.out.println("  Username: admin");
         System.out.println("  Password: admin123");
         System.out.println();
@@ -26,7 +19,7 @@ public class Main extends Application {
     
     @Override
     public void start(Stage primaryStage) {
-        RegisterFrameFX registerFrame = new RegisterFrameFX();
-        registerFrame.show();
+        LoginFrameFX loginFrame = new LoginFrameFX();
+        loginFrame.show();
     }
 }

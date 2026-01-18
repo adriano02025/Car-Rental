@@ -169,31 +169,7 @@ public class CarService {
         }
     }
     
-    public boolean updateCar(Car car) {
-        String query = "UPDATE cars SET model = ?, manufacturer = ?, category = ?, mileage = ?, " +
-                      "daily_rate = ?, engine_size = ?, available = ? WHERE id = ?";
         
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(query)) {
-            
-            pstmt.setString(1, car.getModel());
-            pstmt.setString(2, car.getManufacturer());
-            pstmt.setString(3, car.getCategory());
-            pstmt.setInt(4, car.getMileage());
-            pstmt.setDouble(5, car.getDailyRate());
-            pstmt.setDouble(6, car.getEngineSize());
-            pstmt.setBoolean(7, car.isAvailable());
-            pstmt.setInt(8, car.getId());
-            
-            int rowsAffected = pstmt.executeUpdate();
-            return rowsAffected > 0;
-            
-        } catch (SQLException e) {
-            System.err.println("Error updating car: " + e.getMessage());
-            return false;
-        }
-    }
-    
     public boolean deleteCar(int carId) {
         String query = "DELETE FROM cars WHERE id = ?";
         
