@@ -41,14 +41,6 @@
                 <version>0.0.8</version>
                 <configuration>
                     <mainClass>org.adriano.Main</mainClass>
-                    <args>
-                        <arg>--add-opens</arg>
-                        <arg>java.base/java.lang.reflect=ALL-UNNAMED</arg>
-                        <arg>--add-opens</arg>
-                        <arg>java.base/java.lang=ALL-UNNAMED</arg>
-                        <arg>--add-opens</arg>
-                        <arg>java.base/java.util=ALL-UNNAMED</arg>
-                    </args>
                 </configuration>
             </plugin>
         </plugins>
