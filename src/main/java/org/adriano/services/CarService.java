@@ -62,23 +62,14 @@ public class CarService {
         return cars;
     }
     
-    public List<Car> searchCars(String category, String manufacturer, String model, Double maxDailyRate, Boolean availableOnly) {
+    public List<Car> searchCars(String model, boolean availableOnly) {
         List<Car> cars = new ArrayList<>();
         StringBuilder query = new StringBuilder("SELECT * FROM cars WHERE 1=1");
         
-        if (category != null && !category.isEmpty()) {
-            query.append(" AND category ILIKE ?");
-        }
-        if (manufacturer != null && !manufacturer.isEmpty()) {
-            query.append(" AND manufacturer ILIKE ?");
-        }
         if (model != null && !model.isEmpty()) {
             query.append(" AND model ILIKE ?");
         }
-        if (maxDailyRate != null) {
-            query.append(" AND daily_rate <= ?");
-        }
-        if (availableOnly != null && availableOnly) {
+        if (availableOnly) {
             query.append(" AND available = true");
         }
         
@@ -86,17 +77,8 @@ public class CarService {
              PreparedStatement pstmt = conn.prepareStatement(query.toString())) {
             
             int paramIndex = 1;
-            if (category != null && !category.isEmpty()) {
-                pstmt.setString(paramIndex++, "%" + category + "%");
-            }
-            if (manufacturer != null && !manufacturer.isEmpty()) {
-                pstmt.setString(paramIndex++, "%" + manufacturer + "%");
-            }
             if (model != null && !model.isEmpty()) {
                 pstmt.setString(paramIndex++, "%" + model + "%");
-            }
-            if (maxDailyRate != null) {
-                pstmt.setDouble(paramIndex++, maxDailyRate);
             }
             
             ResultSet rs = pstmt.executeQuery();

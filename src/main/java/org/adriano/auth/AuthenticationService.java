@@ -45,31 +45,4 @@ public class AuthenticationService
         
         return null;
     }
-    
-    public boolean registerClerk(Clerk clerk)
-    {
-        String query = "INSERT INTO clerks (name, surname, gender, email, phone, username, password) " +
-                      "VALUES (?, ?, ?, ?, ?, ?, ?)";
-        
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(query))
-        {
-            
-            pstmt.setString(1, clerk.getName());
-            pstmt.setString(2, clerk.getSurname());
-            pstmt.setString(3, clerk.getGender());
-            pstmt.setString(4, clerk.getEmail());
-            pstmt.setString(5, clerk.getPhone());
-            pstmt.setString(6, clerk.getUsername());
-            pstmt.setString(7, clerk.getPassword());
-            
-            int rowsAffected = pstmt.executeUpdate();
-            return rowsAffected > 0;
-            
-        } catch (SQLException e)
-        {
-            System.err.println("Registration error: " + e.getMessage());
-            return false;
-        }
-    }
 }

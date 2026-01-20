@@ -181,7 +181,7 @@ public class CustomerDashboardFX extends Application {
     }
     
     private void loadAvailableCars() {
-        carTable.setItems(FXCollections.observableArrayList(carService.searchCars(null, null, null, null, true)));
+        carTable.setItems(FXCollections.observableArrayList(carService.searchCars(null, true)));
     }
 
     private void searchCars() {
@@ -191,7 +191,7 @@ public class CustomerDashboardFX extends Application {
             return;
         }
 
-        carTable.setItems(FXCollections.observableArrayList(carService.searchCars(null, null, searchTerm, null, true)));
+        carTable.setItems(FXCollections.observableArrayList(carService.searchCars(searchTerm, true)));
 
         if (carTable.getItems().isEmpty()) {
             showAlert("Search Results", "No cars found matching your search.");
