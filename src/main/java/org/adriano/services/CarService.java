@@ -153,19 +153,100 @@ public class CarService {
     
         
     public boolean deleteCar(int carId) {
-        String query = "DELETE FROM cars WHERE id = ?";
-        
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(query)) {
+        Connection conn = null;
+        try {
+            conn = DatabaseConnection.getConnection();
+            conn.setAutoCommit(false); // Start transaction
             
-            pstmt.setInt(1, carId);
+            // Check if car has active bookings
+            if (hasActiveBookings(carId, conn)) {
+                System.err.println("Cannot delete car: Car has active bookings");
+                conn.rollback();
+                return false;
+            }
             
-            int rowsAffected = pstmt.executeUpdate();
-            return rowsAffected > 0;
+            // Delete non-active bookings and their related invoices first
+            deleteNonActiveBookingsAndInvoices(carId, conn);
+            
+            // Now delete the car
+            String deleteCarQuery = "DELETE FROM cars WHERE id = ?";
+            try (PreparedStatement pstmt = conn.prepareStatement(deleteCarQuery)) {
+                pstmt.setInt(1, carId);
+                int rowsAffected = pstmt.executeUpdate();
+                
+                if (rowsAffected > 0) {
+                    conn.commit(); // Commit transaction
+                    return true;
+                } else {
+                    conn.rollback();
+                    return false;
+                }
+            }
             
         } catch (SQLException e) {
             System.err.println("Error deleting car: " + e.getMessage());
+            try {
+                if (conn != null) conn.rollback();
+            } catch (SQLException rollbackEx) {
+                System.err.println("Error rolling back transaction: " + rollbackEx.getMessage());
+            }
             return false;
+        } finally {
+            try {
+                if (conn != null) {
+                    conn.setAutoCommit(true);
+                    conn.close();
+                }
+            } catch (SQLException e) {
+                System.err.println("Error closing connection: " + e.getMessage());
+            }
+        }
+    }
+    
+    public boolean hasActiveBookings(int carId, Connection conn) throws SQLException {
+        String query = "SELECT COUNT(*) FROM bookings WHERE car_id = ? AND status = 'ACTIVE'";
+        
+        try (PreparedStatement pstmt = conn.prepareStatement(query)) {
+            pstmt.setInt(1, carId);
+            ResultSet rs = pstmt.executeQuery();
+            
+            if (rs.next()) {
+                return rs.getInt(1) > 0;
+            }
+        }
+        
+        return false;
+    }
+    
+    public void deleteNonActiveBookingsAndInvoices(int carId, Connection conn) throws SQLException {
+        // First get all non-active booking IDs for this car
+        String getBookingsQuery = "SELECT id FROM bookings WHERE car_id = ? AND status != 'ACTIVE'";
+        
+        try (PreparedStatement getStmt = conn.prepareStatement(getBookingsQuery)) {
+            getStmt.setInt(1, carId);
+            ResultSet rs = getStmt.executeQuery();
+            
+            // Delete invoices for each non-active booking
+            while (rs.next()) {
+                int bookingId = rs.getInt("id");
+                deleteInvoicesForBooking(bookingId, conn);
+            }
+            
+            // Now delete the non-active bookings
+            String deleteBookingsQuery = "DELETE FROM bookings WHERE car_id = ? AND status != 'ACTIVE'";
+            try (PreparedStatement deleteStmt = conn.prepareStatement(deleteBookingsQuery)) {
+                deleteStmt.setInt(1, carId);
+                deleteStmt.executeUpdate();
+            }
+        }
+    }
+    
+    public void deleteInvoicesForBooking(int bookingId, Connection conn) throws SQLException {
+        String query = "DELETE FROM invoices WHERE booking_id = ?";
+        
+        try (PreparedStatement pstmt = conn.prepareStatement(query)) {
+            pstmt.setInt(1, bookingId);
+            pstmt.executeUpdate();
         }
     }
 }

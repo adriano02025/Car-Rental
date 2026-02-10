@@ -4,7 +4,6 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.scene.text.FontWeight;
 import org.adriano.models.Booking;
 import org.adriano.services.BookingService;
-import org.adriano.services.InvoiceService;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -18,12 +17,10 @@ import javafx.stage.Stage;
 
 public class BookingManagementPanelFX extends Stage {
     private final BookingService bookingService;
-    private final InvoiceService invoiceService;
     private TableView<Booking> bookingTable;
 
     public BookingManagementPanelFX() {
         this.bookingService = new BookingService();
-        this.invoiceService = new InvoiceService();
         initializeUI();
     }
 
@@ -88,10 +85,7 @@ public class BookingManagementPanelFX extends Stage {
         cancelButton.setStyle("-fx-background-color: #F44336; -fx-text-fill: black;");
         cancelButton.setOnAction(e -> cancelBooking());
         
-        Button generateInvoiceButton = new Button("Generate Invoice");
-        generateInvoiceButton.setOnAction(e -> generateInvoice());
-        
-        buttonPane.getChildren().addAll(refreshButton, cancelButton, generateInvoiceButton);
+        buttonPane.getChildren().addAll(refreshButton, cancelButton);
         
         // Layout
         VBox topPane = new VBox(10);
@@ -139,37 +133,6 @@ public class BookingManagementPanelFX extends Stage {
             } else {
                 showAlert("Error", "Failed to cancel booking.");
             }
-        }
-    }
-
-    private void generateInvoice() {
-        Booking selectedBooking = bookingTable.getSelectionModel().getSelectedItem();
-        if (selectedBooking == null) {
-            showAlert("Selection Error", "Please select a booking to generate invoice.");
-            return;
-        }
-
-        int bookingId = selectedBooking.getId();
-        double totalCost = selectedBooking.getTotalCost();
-        
-        int invoiceId = invoiceService.generateInvoice(bookingId, totalCost);
-        if (invoiceId > 0) {
-            double vat = totalCost * 0.20;
-            double total = totalCost + vat;
-            
-            String message = String.format(
-                "Invoice Generated!\n\n" +
-                "Booking ID: %d\n" +
-                "Invoice ID: %d\n\n" +
-                "Subtotal: €%.2f\n" +
-                "VAT (20%%): €%.2f\n" +
-                "Total: €%.2f",
-                bookingId, invoiceId, totalCost, vat, total
-            );
-            
-            showAlert("Invoice Generated", message);
-        } else {
-            showAlert("Error", "Failed to generate invoice.");
         }
     }
 
