@@ -10,7 +10,7 @@ public class Main extends Application {
         DatabaseSetup.createTables();
         System.out.println();
 
-        System.out.println("  Username: admin");
+        System.out.println("  Ussername: admin");
         System.out.println("  Password: admin123");
         System.out.println();
         
